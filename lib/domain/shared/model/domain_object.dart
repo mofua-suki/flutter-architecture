@@ -23,7 +23,7 @@ abstract interface class DomainObject {
 /// 識別子により等価性を保証出来るように実装してください。
 @ignorePropsCheck
 @immutable
-abstract class Entity<ID extends Identifier> with EquatableMixin implements DomainObject {
+abstract class Entity<ID extends Identifier> with Equatable implements DomainObject {
   /// 識別子
   final ID identifier;
 
@@ -39,7 +39,7 @@ abstract class Entity<ID extends Identifier> with EquatableMixin implements Doma
 /// 値オブジェクトを表現します。
 /// 全てのプロパティを用いて等等価性を保証出来るように実装してください。
 @immutable
-abstract class ValueObject with EquatableMixin implements DomainObject {
+abstract class ValueObject with Equatable implements DomainObject {
   const ValueObject();
 
   @override

@@ -8,7 +8,7 @@ import "package:meta/meta_meta.dart";
 /// 使用例:
 /// ```dart
 /// @IgnorePropsCheck()
-/// class OptionItem<K> with EquatableMixin {
+/// class OptionItem<K> with Equatable {
 ///   final K key;
 ///   final Object _value;
 ///

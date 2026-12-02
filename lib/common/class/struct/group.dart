@@ -21,7 +21,7 @@ import "/common/extension_type/iterable/not_empty_iterable.dart";
 /// ValuedGroup<Menu> menuGroup = ValuedGroup.from(menuList);
 /// ```
 @immutable
-sealed class Group<T extends Object> with EquatableMixin {
+sealed class Group<T extends Object> with Equatable {
   const Group();
 
   factory Group.from(Iterable<T> values) {

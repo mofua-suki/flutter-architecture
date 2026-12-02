@@ -7,7 +7,7 @@ export "identifier_group.dart";
 
 /// 識別子
 @immutable
-sealed class Identifier<K extends Object> with EquatableMixin {
+sealed class Identifier<K extends Object> with Equatable {
   final K key;
 
   const Identifier(this.key);

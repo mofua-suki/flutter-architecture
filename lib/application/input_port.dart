@@ -19,7 +19,7 @@ abstract interface class InputPort<P extends InputPortParameter, T> {
 /// ユースケースの入力パラメータを表現するインターフェースです。
 /// すべての入力パラメータクラスはこのインターフェースを実装する必要があります。
 @immutable
-abstract class InputPortParameter with EquatableMixin {
+abstract class InputPortParameter with Equatable {
   const InputPortParameter();
 
   /// 入力パラメータの検証

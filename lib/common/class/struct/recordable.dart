@@ -9,7 +9,7 @@ abstract interface class Recordable {}
 /// 必ずN個の値を保持するという制約を実現したい場合に利用してください。
 /// Dart3.0から用意されたRecord構文と互助関係にあります。
 @immutable
-sealed class Record with EquatableMixin implements Recordable {
+sealed class Record with Equatable implements Recordable {
   const Record();
 }
 
