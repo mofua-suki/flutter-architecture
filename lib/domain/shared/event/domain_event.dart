@@ -6,7 +6,7 @@ import "/common/event/event.dart";
 ///
 /// ドメイン層で発生するイベントを表現します。
 /// ex.) 注文が作成された、注文が更新された など
-abstract class DomainEvent extends Event with EquatableMixin {
+abstract class DomainEvent extends Event with Equatable {
   const DomainEvent();
 
   @override
