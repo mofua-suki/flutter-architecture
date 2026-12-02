@@ -59,6 +59,10 @@ void main() {
       await testHelper.testEquatableMixinMissingFieldShouldReportError();
     });
 
+    test("[Negative] should report error for with Equatable (equatable 3.0 mixin class)", () async {
+      await testHelper.testEquatableMixinClassMissingFieldShouldReportError();
+    });
+
     test("[Negative] should report error for indirect Equatable inheritance", () async {
       await testHelper.testIndirectEquatableInheritanceShouldReportError();
     });
@@ -282,6 +286,29 @@ class Person with EquatableMixin {
 }
 """,
       [lint(121, 3)],
+    );
+  }
+
+  /// equatable 3.0 の mixin class として with Equatable を使う場合もエラーを報告する
+  Future<void> testEquatableMixinClassMissingFieldShouldReportError() async {
+    await assertDiagnostics(
+      """
+abstract mixin class Equatable {
+  const Equatable();
+  List<Object?> get props;
+}
+
+class Person with Equatable {
+  final String name;
+  final int age;
+
+  Person(this.name, this.age);
+
+  @override
+  List<Object?> get props => [name];
+}
+""",
+      [lint(147, 3)],
     );
   }
 
